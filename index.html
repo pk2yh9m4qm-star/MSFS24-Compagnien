@@ -11,27 +11,33 @@
   <style>
     /* ── Variables ─────────────────────────────────────── */
     :root {
-      --bg:           #0a0a0f;
-      --bg2:          #111118;
-      --bg3:          #1a1a24;
-      --card:         rgba(255,255,255,0.045);
-      --card-hover:   rgba(255,255,255,0.07);
-      --border:       rgba(255,255,255,0.08);
-      --border2:      rgba(255,255,255,0.05);
-      --accent:       #c5ff00;
-      --accent-glow:  rgba(197,255,0,0.18);
-      --accent-dim:   rgba(197,255,0,0.08);
-      --accent-mid:   rgba(197,255,0,0.15);
+      --bg:           #080c18;
+      --bg2:          #0d1224;
+      --bg3:          #141830;
+      --card:         linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
+      --card-solid:   rgba(255,255,255,0.05);
+      --card-hover:   rgba(255,255,255,0.09);
+      --border:       rgba(160,180,255,0.12);
+      --border2:      rgba(160,180,255,0.07);
+      --accent:       #ffffff;
+      --accent-glow:  rgba(255,255,255,0.15);
+      --accent-dim:   rgba(255,255,255,0.07);
+      --accent-mid:   rgba(255,255,255,0.12);
+      --green:        #c5ff00;
+      --green-dim:    rgba(197,255,0,0.08);
+      --green-mid:    rgba(197,255,0,0.15);
       --text:         #ffffff;
-      --text2:        #aaaaaa;
-      --text3:        #4a4a5a;
+      --text2:        #9aa0b8;
+      --text3:        #4a5070;
       --danger:       #ff4455;
       --danger-dim:   rgba(255,68,85,0.08);
       --danger-mid:   rgba(255,68,85,0.18);
       --nav-h:        76px;
-      --r:            16px;
-      --r-sm:         10px;
+      --r:            18px;
+      --r-sm:         12px;
       --r-xs:         8px;
+      --top-light:    inset 0 1px 0 rgba(255,255,255,0.18);
+      --card-shadow:  0 4px 24px rgba(0,0,0,0.35);
     }
 
     /* ── Reset ──────────────────────────────────────────── */
@@ -86,17 +92,17 @@
     }
     .blob-1 {
       width: 360px; height: 360px;
-      background: radial-gradient(circle, rgba(197,255,0,0.1) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(100,140,255,0.1) 0%, transparent 70%);
       top: -120px; right: -120px;
     }
     .blob-2 {
       width: 280px; height: 280px;
-      background: radial-gradient(circle, rgba(80,80,200,0.07) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(197,255,0,0.07) 0%, transparent 70%);
       bottom: -80px; left: -80px;
     }
     .blob-3 {
       width: 200px; height: 200px;
-      background: radial-gradient(circle, rgba(197,255,0,0.05) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(80,100,220,0.06) 0%, transparent 70%);
       bottom: 30%; left: 20%;
     }
 
@@ -122,7 +128,7 @@
     }
     .l-title em {
       font-style: normal;
-      color: var(--accent);
+      color: var(--green);
     }
 
     /* Aircraft grid container */
@@ -134,23 +140,27 @@
 
     /* Aircraft card */
     .ac-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
+      background: linear-gradient(170deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.03) 100%);
+      border: 1px solid rgba(180,200,255,0.15);
+      border-radius: 28px;
       padding: 0 0 24px;
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
       position: relative;
       overflow: hidden;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255,255,255,0.22),
+        0 8px 40px rgba(0,0,0,0.5),
+        0 2px 8px rgba(0,0,0,0.3);
     }
     .ac-card:active { transform: scale(0.968); }
     .ac-card::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(145deg, rgba(197,255,0,0.04) 0%, transparent 55%);
+      background: linear-gradient(160deg, rgba(197,255,0,0.05) 0%, transparent 50%);
       border-radius: inherit;
       pointer-events: none;
     }
@@ -160,15 +170,17 @@
       position: absolute;
       bottom: 0; left: 12%; right: 12%;
       height: 1.5px;
-      background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent);
-      opacity: 0.5;
+      background: linear-gradient(90deg, transparent, var(--green) 30%, var(--green) 70%, transparent);
+      opacity: 0.35;
     }
 
-    /* SVG silhouette area */
+    /* Aircraft image area */
     .ac-silhouette {
       width: 100%;
-      height: 130px;
-      padding: 16px 20px 8px;
+      height: 180px;
+      padding: 12px 16px 8px;
+      object-fit: contain;
+      display: block;
     }
 
     /* Card body */
@@ -212,11 +224,12 @@
       margin-bottom: 20px;
     }
     .ac-stat {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid var(--border2);
+      background: linear-gradient(160deg, rgba(255,255,255,0.07) 0%, rgba(255,255,255,0.02) 100%);
+      border: 1px solid var(--border);
       border-radius: var(--r-sm);
       padding: 10px 8px;
       text-align: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12);
     }
     .ac-stat-val {
       font-size: 17px;
@@ -233,21 +246,6 @@
       text-transform: uppercase;
       margin-top: 3px;
     }
-    .ac-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      background: var(--accent);
-      color: #000;
-      border-radius: 12px;
-      padding: 15px;
-      font-size: 14px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-      transition: opacity 0.15s;
-    }
-    .ac-card:active .ac-cta { opacity: 0.88; }
 
     /* ══════════════════════════════════════════════════════
        APP PAGE
@@ -265,17 +263,19 @@
       align-items: center;
       gap: 12px;
       padding: calc(env(safe-area-inset-top, 0px) + 12px) 16px 12px;
-      background: rgba(10,10,15,0.92);
+      background: rgba(8,12,24,0.94);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 0 rgba(160,180,255,0.06);
       z-index: 20;
     }
     .hdr-back {
       width: 36px; height: 36px;
       border-radius: 10px;
-      background: var(--card);
+      background: linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%);
       border: 1px solid var(--border);
+      box-shadow: var(--top-light);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -326,54 +326,65 @@
       position: fixed;
       bottom: 0; left: 0; right: 0;
       padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-      background: rgba(10,10,15,0.96);
+      background: rgba(8,12,24,0.97);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border-top: 1px solid var(--border);
-      display: flex;
-      gap: 8px;
+      box-shadow: inset 0 1px 0 rgba(160,180,255,0.08);
       z-index: 100;
     }
-    .nav-btn {
-      flex: 1;
-      height: 56px;
-      border-radius: 14px;
+
+    /* ── Segmented Control ─────────────────────────── */
+    .seg-control {
+      position: relative;
+      display: flex;
+      background: rgba(255,255,255,0.05);
       border: 1px solid var(--border);
-      background: var(--card);
+      border-radius: 999px;
+      padding: 4px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .seg-slider {
+      position: absolute;
+      top: 4px; bottom: 4px; left: 4px;
+      width: calc((100% - 8px) / 3);
+      background: linear-gradient(170deg, #ffffff 0%, #e8e8e8 100%);
+      border-radius: 999px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.9);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+    }
+    .seg-tab {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
+      padding: 8px 4px;
       cursor: pointer;
-      transition: all 0.2s ease;
       position: relative;
-      overflow: hidden;
+      z-index: 1;
+      border-radius: 999px;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    .nav-btn.active {
-      background: var(--accent);
-      border-color: var(--accent);
+    .seg-tab-img {
+      width: 22px; height: 22px;
+      object-fit: contain;
+      transition: filter 0.3s;
     }
-    .nav-btn:active { transform: scale(0.95); }
-    .nav-btn svg {
-      width: 19px; height: 19px;
-      fill: none;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition: stroke 0.2s;
-    }
-    .nav-btn:not(.active) svg { stroke: var(--text2); }
-    .nav-btn.active svg { stroke: #000; }
-    .nav-lbl {
+    .seg-tab.active .seg-tab-img  { filter: brightness(0); }
+    .seg-tab:not(.active) .seg-tab-img { filter: brightness(0.4); }
+    .seg-tab-lbl {
       font-size: 9px;
       font-weight: 800;
       letter-spacing: 0.8px;
       text-transform: uppercase;
-      transition: color 0.2s;
+      transition: color 0.3s;
     }
-    .nav-btn:not(.active) .nav-lbl { color: var(--text3); }
-    .nav-btn.active .nav-lbl { color: #000; }
+    .seg-tab.active .seg-tab-lbl  { color: #000; }
+    .seg-tab:not(.active) .seg-tab-lbl { color: var(--text3); }
 
     /* ══════════════════════════════════════════════════════
        CONTENT COMPONENTS
@@ -434,8 +445,9 @@
       border-radius: var(--r);
       overflow: hidden;
       margin-bottom: 10px;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: var(--top-light), var(--card-shadow);
     }
     .card-top {
       padding: 13px 16px 11px;
@@ -488,8 +500,8 @@
       transition: all 0.2s ease;
     }
     .cl-item.checked .cl-box {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: var(--green);
+      border-color: var(--green);
     }
     .cl-check {
       opacity: 0;
@@ -529,7 +541,7 @@
     }
     .prog-fill {
       height: 100%;
-      background: var(--accent);
+      background: var(--green);
       border-radius: 2px;
       transition: width 0.3s ease;
     }
@@ -561,6 +573,31 @@
     .cl-footer {
       padding: 9px 16px 11px;
       border-top: 1px solid var(--border2);
+    }
+
+    /* Collapsible checklist body */
+    .cl-body {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.35s ease;
+    }
+    .card.open .cl-body {
+      max-height: 2000px;
+    }
+    .card-top.collapsible {
+      cursor: pointer;
+      user-select: none;
+    }
+    .card-top.collapsible:active {
+      background: rgba(255,255,255,0.03);
+    }
+    .cl-chevron {
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+      stroke: var(--text3);
+    }
+    .card.open .cl-chevron {
+      transform: rotate(180deg);
     }
 
     /* ── Speed Grid ─────────────────────────────────────── */
@@ -671,90 +708,100 @@
     .warn-box .box-txt strong { color: var(--danger); }
 
     /* ── Flight Calculator ──────────────────────────────── */
-    .calc-wrap { padding: 16px; }
-    .calc-inputs {
+    .calc-widget {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
+      min-height: 160px;
     }
+    .calc-col-left {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-right: 1px solid var(--border2);
+    }
+    .calc-col-right {
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .calc-dial-wrap {
+      position: relative;
+      width: 136px;
+      height: 136px;
+      flex-shrink: 0;
+    }
+    .calc-dial-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .calc-dial-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      pointer-events: none;
+    }
+    .dial-dot { transition: fill 0.4s ease; }
     .calc-field {
-      background: rgba(255,255,255,0.035);
+      background: rgba(255,255,255,0.04);
       border: 1px solid var(--border);
-      border-radius: var(--r-sm);
-      padding: 12px 12px 10px;
+      border-radius: 10px;
+      padding: 9px 11px 8px;
       transition: border-color 0.2s;
     }
-    .calc-field:focus-within { border-color: rgba(197,255,0,0.4); }
+    .calc-field:focus-within { border-color: rgba(255,255,255,0.25); }
     .calc-field-lbl {
-      font-size: 9px;
+      font-size: 8px;
       font-weight: 700;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--text3);
-      margin-bottom: 7px;
+      margin-bottom: 3px;
     }
     .calc-field input {
       width: 100%;
       background: none;
       border: none;
       outline: none;
-      font-size: 26px;
-      font-weight: 800;
-      font-family: 'SF Mono', 'Roboto Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      font-family: inherit;
       color: var(--text);
       caret-color: var(--accent);
       letter-spacing: -0.5px;
     }
     .calc-field input::placeholder { color: var(--text3); }
-    .calc-unit-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 4px;
-    }
     .calc-unit {
-      font-size: 11px;
-      color: var(--text3);
-    }
-
-    .calc-result {
-      background: rgba(197,255,0,0.04);
-      border: 1px solid var(--accent-mid);
-      border-radius: var(--r);
-      padding: 28px 16px;
-      text-align: center;
-      min-height: 130px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-    .calc-result-eyebrow {
-      font-size: 10px;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--accent);
-      opacity: 0.6;
+      letter-spacing: 1px;
+      color: var(--text3);
+      margin-top: 2px;
     }
     .calc-result-time {
-      font-size: 60px;
+      font-size: 26px;
       font-weight: 800;
       font-family: 'SF Mono', 'Roboto Mono', monospace;
-      color: var(--accent);
+      color: var(--text);
       line-height: 1;
-      letter-spacing: -3px;
-      transition: all 0.2s ease;
+      letter-spacing: -1px;
+      transition: color 0.3s ease;
     }
-    .calc-result-time.empty {
-      color: rgba(197,255,0,0.15);
-      letter-spacing: -2px;
-      font-size: 52px;
-    }
-    .calc-result-sub {
-      font-size: 11px;
+    .calc-result-time.empty { color: var(--text3); font-size: 22px; letter-spacing: 0; }
+    .calc-result-time.done  { color: var(--green); }
+    .calc-result-eyebrow {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
       color: var(--text3);
     }
 
@@ -852,7 +899,7 @@
     .hi-spd {
       font-family: 'SF Mono', 'Roboto Mono', monospace;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--green);
     }
   </style>
 </head>
@@ -874,105 +921,8 @@
   <div class="aircraft-grid">
     <div class="ac-card" onclick="openApp()">
 
-      <!-- SF50 SVG Silhouette -->
-      <svg class="ac-silhouette" viewBox="0 0 340 120" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="fGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.15)"/>
-            <stop offset="40%" stop-color="rgba(255,255,255,0.85)"/>
-            <stop offset="100%" stop-color="rgba(255,255,255,0.55)"/>
-          </linearGradient>
-          <linearGradient id="wGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.7)"/>
-            <stop offset="100%" stop-color="rgba(255,255,255,0.25)"/>
-          </linearGradient>
-          <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="2.5" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-          <filter id="glow2" x="-40%" y="-40%" width="180%" height="180%">
-            <feGaussianBlur stdDeviation="5" result="b"/>
-            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-          </filter>
-        </defs>
-
-        <!-- Ground line -->
-        <line x1="20" y1="104" x2="320" y2="104"
-              stroke="rgba(197,255,0,0.12)" stroke-width="1" stroke-dasharray="5 7"/>
-
-        <!-- Fuselage top edge -->
-        <path d="M40,64 C60,60 90,57 130,56 C180,55 230,55 270,56 C295,57 310,58 322,62"
-              fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/>
-
-        <!-- Main fuselage body -->
-        <path d="M40,65
-                 C60,61 90,58 130,57
-                 C180,56 230,56 270,57
-                 C298,58 315,60 325,64
-                 C318,66 302,69 270,70
-                 C230,71 180,71 130,70
-                 C90,69 60,68 40,65 Z"
-              fill="url(#fGrad)" filter="url(#glow)"/>
-
-        <!-- Nose cone -->
-        <path d="M325,64 C330,64 336,63 340,62 C337,63 334,65 330,66 C327,67 325,66 325,64 Z"
-              fill="rgba(255,255,255,0.45)"/>
-
-        <!-- Cockpit glazing -->
-        <path d="M285,57 L305,56 L306,61 L285,63 Z"
-              fill="rgba(197,255,0,0.25)" opacity="0.8"/>
-        <!-- Cockpit frame line -->
-        <line x1="305" y1="56" x2="306" y2="61"
-              stroke="rgba(197,255,0,0.4)" stroke-width="1"/>
-
-        <!-- Main wing (left / near side, angled back) -->
-        <path d="M175,70 L135,105 L148,105 L182,72 Z"
-              fill="url(#wGrad)" filter="url(#glow)"/>
-        <!-- Winglet -->
-        <path d="M135,105 L132,97 L141,94 L148,105 Z"
-              fill="rgba(255,255,255,0.4)"/>
-        <!-- Wing far side (small hint) -->
-        <path d="M175,57 L165,42 L170,42 L180,57 Z"
-              fill="rgba(255,255,255,0.15)"/>
-
-        <!-- Vertical stabilizer -->
-        <path d="M85,64 L82,30 L94,30 L98,64 Z"
-              fill="rgba(255,255,255,0.65)" filter="url(#glow)"/>
-        <!-- Vertical stab leading edge highlight -->
-        <path d="M82,30 L82,64" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
-
-        <!-- T-tail horizontal stab -->
-        <path d="M72,31 L110,31 L108,38 L74,38 Z"
-              fill="rgba(255,255,255,0.5)" filter="url(#glow)"/>
-
-        <!-- Rear engine nacelle (on top of rear fuselage) -->
-        <path d="M100,55
-                 C108,51 118,49 130,49
-                 C138,49 144,51 146,54
-                 C144,57 138,59 130,59
-                 C118,59 108,58 100,55 Z"
-              fill="rgba(197,255,0,0.55)" filter="url(#glow2)"/>
-        <!-- Engine intake line -->
-        <ellipse cx="101" cy="55" rx="3.5" ry="5" fill="rgba(0,0,0,0.4)"/>
-        <!-- Engine exhaust glow -->
-        <circle cx="145" cy="54" r="3.5" fill="var(--accent)" opacity="0.7">
-          <animate attributeName="opacity" values="0.7;0.3;0.7" dur="1.8s" repeatCount="indefinite"/>
-        </circle>
-        <circle cx="145" cy="54" r="6" fill="rgba(197,255,0,0.2)">
-          <animate attributeName="r" values="5;8;5" dur="1.8s" repeatCount="indefinite"/>
-          <animate attributeName="opacity" values="0.3;0.1;0.3" dur="1.8s" repeatCount="indefinite"/>
-        </circle>
-
-        <!-- Landing gear legs -->
-        <line x1="305" y1="70" x2="305" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-        <line x1="195" y1="71" x2="192" y2="100" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
-        <!-- Gear wheels -->
-        <circle cx="305" cy="103" r="5" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-        <circle cx="192" cy="103" r="6" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
-        <!-- Nose gear -->
-        <line x1="320" y1="70" x2="320" y2="100" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
-        <circle cx="320" cy="103" r="4.5" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="1.5"/>
-      </svg>
+      <!-- Cirrus Vision Jet Image -->
+      <img class="ac-silhouette" src="CirrusVisionJet.png" alt="Cirrus Vision Jet SF50"/>
 
       <!-- Card body -->
       <div class="ac-body">
@@ -998,12 +948,6 @@
           </div>
         </div>
 
-        <div class="ac-cta">
-          Companion öffnen
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7"/>
-          </svg>
-        </div>
       </div>
     </div>
   </div>
@@ -1054,17 +998,20 @@
 
       <!-- Engine Startup Checklist -->
       <p class="sec-label">Engine Startup</p>
-      <div class="card">
-        <div class="card-top">
+      <div class="card" id="card-startup">
+        <div class="card-top collapsible" onclick="toggleCard('card-startup')">
           <div class="card-top-title">
-            <div class="cticon">🔑</div>
             Engine Startup Checklist
           </div>
-          <div class="cl-progress">
-            <div class="prog-bar"><div class="prog-fill" id="pf-startup" style="width:0%"></div></div>
-            <span class="prog-txt" id="pt-startup">0/8</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="cl-progress">
+              <div class="prog-bar"><div class="prog-fill" id="pf-startup" style="width:0%"></div></div>
+              <span class="prog-txt" id="pt-startup">0/8</span>
+            </div>
+            <svg class="cl-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
         </div>
+        <div class="cl-body">
         <div id="cl-startup">
           <div class="cl-item" onclick="toggleCl(this,'startup')">
             <div class="cl-box"><svg class="cl-check" width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="1.5,6 4.5,9.5 10.5,2.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -1105,26 +1052,26 @@
             Zurücksetzen
           </button>
         </div>
+        </div><!-- /cl-body -->
       </div>
 
-      <div class="tip-box">
-        <span class="box-icon">💡</span>
-        <div class="box-txt"><strong>MSFS Tipp:</strong> Der Triebwerksstart ist automatisiert – Knob OFF→RUN drehen und ENGINE START/STOP drücken. Anlassvorgang läuft selbstständig ab.</div>
-      </div>
 
       <!-- Before Takeoff Checklist -->
       <p class="sec-label">Before Takeoff</p>
-      <div class="card">
-        <div class="card-top">
+      <div class="card" id="card-takeoff">
+        <div class="card-top collapsible" onclick="toggleCard('card-takeoff')">
           <div class="card-top-title">
-            <div class="cticon">✅</div>
             Before Takeoff Checklist
           </div>
-          <div class="cl-progress">
-            <div class="prog-bar"><div class="prog-fill" id="pf-takeoff" style="width:0%"></div></div>
-            <span class="prog-txt" id="pt-takeoff">0/8</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <div class="cl-progress">
+              <div class="prog-bar"><div class="prog-fill" id="pf-takeoff" style="width:0%"></div></div>
+              <span class="prog-txt" id="pt-takeoff">0/8</span>
+            </div>
+            <svg class="cl-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
           </div>
         </div>
+        <div class="cl-body">
         <div id="cl-takeoff">
           <div class="cl-item" onclick="toggleCl(this,'takeoff')">
             <div class="cl-box"><svg class="cl-check" width="12" height="12" viewBox="0 0 12 12" fill="none"><polyline points="1.5,6 4.5,9.5 10.5,2.5" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -1165,6 +1112,7 @@
             Zurücksetzen
           </button>
         </div>
+        </div><!-- /cl-body -->
       </div>
 
       <!-- Takeoff Speeds -->
@@ -1189,7 +1137,7 @@
       <div class="card">
         <div class="spd-row">
           <div>
-            <div class="spd-row-lbl">Flaps Extended</div>
+            <div class="spd-row-lbl">Flaps First Notch</div>
             <div class="spd-row-sub">Max Geschwindigkeit mit Flaps</div>
           </div>
           <div class="spd-row-right">
@@ -1199,8 +1147,8 @@
         </div>
         <div class="spd-row">
           <div>
-            <div class="spd-row-lbl">Gear Operating</div>
-            <div class="spd-row-sub">Ausfahren</div>
+            <div class="spd-row-lbl">Gear Extended</div>
+            <div class="spd-row-sub">Ausgefahren</div>
           </div>
           <div class="spd-row-right">
             <span class="spd-row-val">210</span>
@@ -1229,41 +1177,20 @@
         </div>
       </div>
 
-      <!-- Flight Time Calculator -->
-      <p class="sec-label">Flugzeit-Rechner</p>
+      <!-- Fuel Burn -->
+      <p class="sec-label">Treibstoffverbrauch</p>
       <div class="card">
-        <div class="card-top">
-          <div class="card-top-title">
-            <div class="cticon">⏱</div>
-            Zeit bis Ziel
+        <div class="fuel-row">
+          <div class="fuel-stat">
+            <div class="fuel-val">~90</div>
+            <div class="fuel-lbl">Gal/h · 1. Stunde</div>
+          </div>
+          <div class="fuel-div"></div>
+          <div class="fuel-stat">
+            <div class="fuel-val">~65</div>
+            <div class="fuel-lbl">Gal/h · danach</div>
           </div>
         </div>
-        <div class="calc-wrap">
-          <div class="calc-inputs">
-            <div class="calc-field">
-              <div class="calc-field-lbl">Distanz</div>
-              <input type="number" id="inp-dist" inputmode="decimal" placeholder="0"
-                     oninput="calcFlight()" autocomplete="off" autocorrect="off">
-              <div class="calc-unit-row"><span class="calc-unit">NM</span></div>
-            </div>
-            <div class="calc-field">
-              <div class="calc-field-lbl">Groundspeed</div>
-              <input type="number" id="inp-gs" inputmode="decimal" placeholder="0"
-                     oninput="calcFlight()" autocomplete="off" autocorrect="off">
-              <div class="calc-unit-row"><span class="calc-unit">Knoten</span></div>
-            </div>
-          </div>
-          <div class="calc-result">
-            <div class="calc-result-eyebrow">Zeit zum Ziel</div>
-            <div class="calc-result-time empty" id="calc-time">--:--</div>
-            <div class="calc-result-sub" id="calc-sub">Distanz und Speed eingeben</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tip-box">
-        <span class="box-icon">💡</span>
-        <div class="box-txt"><strong>Perfekt für AFK:</strong> Wenn der Autopilot läuft und du kochen oder kurz weggehen willst – du weißt genau, wann du zurück sein musst.</div>
       </div>
 
       <!-- Autopilot Info -->
@@ -1310,18 +1237,32 @@
         </div>
       </div>
 
-      <!-- Fuel Burn -->
-      <p class="sec-label">Treibstoffverbrauch</p>
+      <!-- Flight Time Calculator -->
+      <p class="sec-label">Flugzeit-Rechner</p>
       <div class="card">
-        <div class="fuel-row">
-          <div class="fuel-stat">
-            <div class="fuel-val">~90</div>
-            <div class="fuel-lbl">Gal/h · 1. Stunde</div>
+        <div class="calc-widget">
+          <div class="calc-col-left">
+            <div class="calc-field">
+              <div class="calc-field-lbl">Distanz</div>
+              <input type="number" id="inp-dist" inputmode="decimal" placeholder="0"
+                     oninput="calcFlight()" autocomplete="off" autocorrect="off">
+              <div class="calc-unit">NM</div>
+            </div>
+            <div class="calc-field">
+              <div class="calc-field-lbl">Groundspeed</div>
+              <input type="number" id="inp-gs" inputmode="decimal" placeholder="0"
+                     oninput="calcFlight()" autocomplete="off" autocorrect="off">
+              <div class="calc-unit">Knoten</div>
+            </div>
           </div>
-          <div class="fuel-div"></div>
-          <div class="fuel-stat">
-            <div class="fuel-val">~65</div>
-            <div class="fuel-lbl">Gal/h · danach</div>
+          <div class="calc-col-right">
+            <div class="calc-dial-wrap">
+              <svg id="calc-dial" class="calc-dial-svg" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg"></svg>
+              <div class="calc-dial-center">
+                <div class="calc-result-time empty" id="calc-time">--:--</div>
+                <div class="calc-result-eyebrow">Zeit zum Ziel</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1358,17 +1299,6 @@
         </div>
       </div>
 
-      <!-- Troubleshooting -->
-      <p class="sec-label">Troubleshooting</p>
-      <div class="warn-box">
-        <span class="box-icon">⚠️</span>
-        <div class="box-txt"><strong>AP disconnect ~500 ft AGL:</strong> "Stall Speed High" CAS – Anti-Ice aktiv oder Eisreste. Lösung: VREF über Standard <strong>85 Knots</strong> erhöhen.</div>
-      </div>
-      <div class="warn-box">
-        <span class="box-icon">⚠️</span>
-        <div class="box-txt"><strong>VNAV funktioniert nicht:</strong> Altitude-Waypoints im Flugplan prüfen, VNAV aktiviert? Erst <strong>1 Min vor TOD</strong> aktivieren.</div>
-      </div>
-
     </div><!-- /phase-flug -->
 
 
@@ -1395,14 +1325,14 @@
       <div class="card">
         <div class="spd-grid">
           <div class="spd-tile hi">
-            <div class="spd-lbl">VREF</div>
-            <div class="spd-val">85</div>
-            <div class="spd-unit">Knots · FMS auto</div>
-          </div>
-          <div class="spd-tile">
             <div class="spd-lbl">Approach</div>
             <div class="spd-val">95</div>
             <div class="spd-unit">Knots · VREF+10</div>
+          </div>
+          <div class="spd-tile">
+            <div class="spd-lbl">VREF</div>
+            <div class="spd-val">85</div>
+            <div class="spd-unit">Knots · FMS auto</div>
           </div>
         </div>
       </div>
@@ -1412,28 +1342,28 @@
       <div class="card">
         <div class="spd-row">
           <div>
-            <div class="spd-row-lbl">Flaps Extended</div>
-          </div>
-          <div class="spd-row-right">
-            <span class="spd-row-val">190</span>
-            <span class="spd-row-u">kn</span>
-          </div>
-        </div>
-        <div class="spd-row">
-          <div>
-            <div class="spd-row-lbl">Gear Extended</div>
-          </div>
-          <div class="spd-row-right">
-            <span class="spd-row-val">210</span>
-            <span class="spd-row-u">kn</span>
-          </div>
-        </div>
-        <div class="spd-row">
-          <div>
-            <div class="spd-row-lbl">Gear Retract max</div>
+            <div class="spd-row-lbl">Gear</div>
           </div>
           <div class="spd-row-right">
             <span class="spd-row-val">150</span>
+            <span class="spd-row-u">kn</span>
+          </div>
+        </div>
+        <div class="spd-row">
+          <div>
+            <div class="spd-row-lbl">Flaps First Notch</div>
+          </div>
+          <div class="spd-row-right">
+            <span class="spd-row-val">118</span>
+            <span class="spd-row-u">kn</span>
+          </div>
+        </div>
+        <div class="spd-row">
+          <div>
+            <div class="spd-row-lbl">Flaps Full</div>
+          </div>
+          <div class="spd-row-right">
+            <span class="spd-row-val">93</span>
             <span class="spd-row-u">kn</span>
           </div>
         </div>
@@ -1445,15 +1375,15 @@
         <div class="proc-steps">
           <div class="proc-step">
             <div class="proc-num">1</div>
-            <div class="proc-txt">Bei <span class="hi-spd">190 kn</span> → <strong>Approach Flaps</strong> setzen</div>
+            <div class="proc-txt">Bei <span class="hi-spd">118 kn</span> → <strong>Approach Flaps</strong> setzen</div>
           </div>
           <div class="proc-step">
             <div class="proc-num">2</div>
-            <div class="proc-txt">Unter <span class="hi-spd">150 kn</span> → <strong>Landing Flaps</strong> + Thrust auf <span class="hi-spd">24%</span></div>
+            <div class="proc-txt">Unter <span class="hi-spd">93 kn</span> → <strong>Landing Flaps</strong> + Thrust auf <span class="hi-spd">24%</span></div>
           </div>
           <div class="proc-step">
             <div class="proc-num">3</div>
-            <div class="proc-txt"><strong>Gear down</strong> unter <span class="hi-spd">210 kn</span></div>
+            <div class="proc-txt"><strong>Gear down</strong> unter <span class="hi-spd">150 kn</span></div>
           </div>
           <div class="proc-step">
             <div class="proc-num">4</div>
@@ -1466,16 +1396,6 @@
         </div>
       </div>
 
-      <!-- Troubleshooting -->
-      <p class="sec-label">Troubleshooting</p>
-      <div class="warn-box">
-        <span class="box-icon">⚠️</span>
-        <div class="box-txt"><strong>Flugzeug beschleunigt beim Anflug:</strong> Throttle nicht ausreichend reduziert oder Sinkflug zu steil. Fix: Flap-Sequenz einhalten (190 kn→Approach, &lt;150 kn→Landing) + Thrust auf <strong>24%</strong>.</div>
-      </div>
-      <div class="warn-box">
-        <span class="box-icon">⚠️</span>
-        <div class="box-txt"><strong>AP disconnect ~500 ft AGL:</strong> "Stall Speed High" CAS. VREF über <strong>85 kn</strong> erhöhen. Anti-Ice Status prüfen.</div>
-      </div>
 
     </div><!-- /phase-landung -->
 
@@ -1483,29 +1403,23 @@
 
   <!-- Bottom Nav -->
   <div id="bottom-nav">
+    <div class="seg-control">
+      <div class="seg-slider" id="seg-slider"></div>
 
-    <!-- START: plane angled up -->
-    <div class="nav-btn active" id="nav-start" onclick="setPhase('start')">
-      <svg viewBox="0 0 24 24" style="transform:rotate(-35deg)">
-        <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19.5 2.5S18 1 16.5 2.5L13 6 4.8 4.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 5.2 5.2c.4.4.9.5 1.3.3l.5-.3c.4-.3.6-.7.5-1.2z"/>
-      </svg>
-      <span class="nav-lbl">Start</span>
-    </div>
+      <div class="seg-tab active" id="nav-start" onclick="setPhase('start')">
+        <img class="seg-tab-img" src="Start.png" alt="Start"/>
+        <span class="seg-tab-lbl">Start</span>
+      </div>
 
-    <!-- FLUG: plane level -->
-    <div class="nav-btn" id="nav-flug" onclick="setPhase('flug')">
-      <svg viewBox="0 0 24 24">
-        <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19.5 2.5S18 1 16.5 2.5L13 6 4.8 4.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 5.2 5.2c.4.4.9.5 1.3.3l.5-.3c.4-.3.6-.7.5-1.2z"/>
-      </svg>
-      <span class="nav-lbl">Flug</span>
-    </div>
+      <div class="seg-tab" id="nav-flug" onclick="setPhase('flug')">
+        <img class="seg-tab-img" src="Start.png" alt="Flug" style="transform:rotate(22deg)"/>
+        <span class="seg-tab-lbl">Flug</span>
+      </div>
 
-    <!-- LANDUNG: plane angled down -->
-    <div class="nav-btn" id="nav-landung" onclick="setPhase('landung')">
-      <svg viewBox="0 0 24 24" style="transform:rotate(35deg)">
-        <path d="M17.8 19.2L16 11l3.5-3.5C21 6 21 4 19.5 2.5S18 1 16.5 2.5L13 6 4.8 4.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 5.2 5.2c.4.4.9.5 1.3.3l.5-.3c.4-.3.6-.7.5-1.2z"/>
-      </svg>
-      <span class="nav-lbl">Landung</span>
+      <div class="seg-tab" id="nav-landung" onclick="setPhase('landung')">
+        <img class="seg-tab-img" src="Landung.png" alt="Landung"/>
+        <span class="seg-tab-lbl">Landung</span>
+      </div>
     </div>
 
   </div>
@@ -1531,11 +1445,20 @@
 
   function setPhase(p) {
     document.querySelectorAll('.phase').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.seg-tab').forEach(el => el.classList.remove('active'));
     document.getElementById('phase-' + p).classList.add('active');
     document.getElementById('nav-' + p).classList.add('active');
     document.getElementById('app-content').scrollTop = 0;
     currentPhase = p;
+    const idx = ['start', 'flug', 'landung'].indexOf(p);
+    const ctrl = document.querySelector('.seg-control');
+    const sliderW = (ctrl.offsetWidth - 8) / 3;
+    document.getElementById('seg-slider').style.transform = `translateX(${idx * sliderW}px)`;
+  }
+
+  /* ─── Collapsible Cards ────────────────────────── */
+  function toggleCard(id) {
+    document.getElementById(id).classList.toggle('open');
   }
 
   /* ─── Checklists ───────────────────────────────── */
@@ -1585,33 +1508,90 @@
   }
 
   /* ─── Flight Calculator ────────────────────────── */
+  let _cdTimer = null;
+  let _cdSecs  = 0;
+  let _cdTotal = 0;
+
+  const DIAL_DOTS    = 32;
+  const DIAL_START   = 135;   // degrees, bottom-left
+  const DIAL_ARC     = 270;   // degrees
+  const DIAL_R       = 54;    // ring radius
+  const DIAL_CX      = 70; const DIAL_CY = 70;
+
+  function initDial() {
+    const svg = document.getElementById('calc-dial');
+    svg.innerHTML = '';
+    for (let i = 0; i < DIAL_DOTS; i++) {
+      const deg = DIAL_START + (DIAL_ARC / (DIAL_DOTS - 1)) * i;
+      const rad = deg * Math.PI / 180;
+      const x   = DIAL_CX + DIAL_R * Math.cos(rad);
+      const y   = DIAL_CY + DIAL_R * Math.sin(rad);
+      const c   = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', x.toFixed(2));
+      c.setAttribute('cy', y.toFixed(2));
+      c.setAttribute('r', '3');
+      c.setAttribute('class', 'dial-dot');
+      c.setAttribute('fill', 'rgba(255,255,255,0.08)');
+      svg.appendChild(c);
+    }
+  }
+
+  function updateDial(pct) {
+    const dots = document.querySelectorAll('.dial-dot');
+    const lit  = Math.round(Math.max(0, Math.min(1, pct)) * DIAL_DOTS);
+    dots.forEach((dot, i) => {
+      if (i < lit) {
+        dot.setAttribute('fill', '#c5ff00');
+        dot.setAttribute('filter', 'drop-shadow(0 0 3px rgba(197,255,0,0.75))');
+      } else {
+        dot.setAttribute('fill', 'rgba(255,255,255,0.08)');
+        dot.removeAttribute('filter');
+      }
+    });
+  }
+
+  function fmtSecs(s) {
+    const h  = Math.floor(s / 3600);
+    const m  = Math.floor((s % 3600) / 60);
+    const sc = s % 60;
+    const mm = String(m).padStart(2, '0');
+    const ss = String(sc).padStart(2, '0');
+    return h > 0 ? h + ':' + mm + ':' + ss : mm + ':' + ss;
+  }
+
   function calcFlight() {
-    const dist  = parseFloat(document.getElementById('inp-dist').value);
-    const gs    = parseFloat(document.getElementById('inp-gs').value);
+    const dist   = parseFloat(document.getElementById('inp-dist').value);
+    const gs     = parseFloat(document.getElementById('inp-gs').value);
     const timeEl = document.getElementById('calc-time');
-    const subEl  = document.getElementById('calc-sub');
+
+    if (_cdTimer) { clearInterval(_cdTimer); _cdTimer = null; }
 
     if (!dist || !gs || dist <= 0 || gs <= 0) {
       timeEl.textContent = '--:--';
-      timeEl.classList.add('empty');
-      subEl.textContent = 'Distanz und Speed eingeben';
+      timeEl.className = 'calc-result-time empty';
+      updateDial(0);
       return;
     }
 
-    const totalMin = Math.round(dist / gs * 60);
-    const h = Math.floor(totalMin / 60);
-    const m = totalMin % 60;
-    const mStr = String(m).padStart(2, '0');
+    _cdTotal = Math.round(dist / gs * 3600);
+    _cdSecs  = _cdTotal;
+    timeEl.className = 'calc-result-time';
+    timeEl.textContent = fmtSecs(_cdSecs);
+    updateDial(1);
 
-    timeEl.classList.remove('empty');
-
-    if (h > 0) {
-      timeEl.textContent = h + ':' + mStr;
-      subEl.textContent  = h + ' Std. ' + m + ' Min. · ' + dist + ' NM @ ' + gs + ' kn';
-    } else {
-      timeEl.textContent = m + ' min';
-      subEl.textContent  = m + ' Minuten · ' + dist + ' NM @ ' + gs + ' kn';
-    }
+    _cdTimer = setInterval(() => {
+      _cdSecs--;
+      if (_cdSecs <= 0) {
+        _cdSecs = 0;
+        clearInterval(_cdTimer); _cdTimer = null;
+        timeEl.className = 'calc-result-time done';
+        timeEl.textContent = '00:00';
+        updateDial(0);
+        return;
+      }
+      timeEl.textContent = fmtSecs(_cdSecs);
+      updateDial(_cdSecs / _cdTotal);
+    }, 1000);
   }
 
   /* ─── Init ─────────────────────────────────────── */
@@ -1619,6 +1599,7 @@
   window.addEventListener('DOMContentLoaded', () => {
     updateProg('startup');
     updateProg('takeoff');
+    initDial();
   });
 </script>
 
