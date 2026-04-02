@@ -325,8 +325,9 @@
     #bottom-nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
-      background: rgba(8,12,24,0.97);
+      padding: 8px 14px;
+      padding-bottom: max(8px, env(safe-area-inset-bottom, 8px));
+      background: #080c18;
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
       border-top: 1px solid var(--border);
